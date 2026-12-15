@@ -12,7 +12,7 @@ export const profile = {
   email: 'notkrish19@gmail.com',
   phone: '+91 93066 45807',
   phoneHref: 'tel:+919306645807',
-  /** Served from public/resume/ (copied from KrishNew.pdf). */
+  /** Served from public/resume/ (replace that file to update it). */
   resume: '/resume/Krish_Resume.pdf',
   resumeDownloadName: 'Krish_Resume.pdf',
   osName: 'KRISH OS',
@@ -22,6 +22,7 @@ export const profile = {
   terminalPhrases: [
     'building practical AI systems',
     'segmenting heritage sites with YOLOv8',
+    'auditing supplier bills with OCR',
     'hunting threats across 8.85M network flows',
     'matching lost items with DINOv2 + FAISS',
     'turning data into decisions',
@@ -30,7 +31,7 @@ export const profile = {
     "I'm a B.Tech Computer Science and Engineering student specializing in Data Science and Artificial Intelligence at SRM University, Delhi NCR. I enjoy working across AI/ML and full-stack development, building intelligent applications that combine machine learning, data-driven problem-solving, and end-to-end web development.",
   about: [
     'I love building practical intelligent systems: taking a real problem, collecting the data, experimenting with models, and shipping something people can actually use. Most of my work lives in Python, where I move between classical machine learning ensembles and modern deep-learning models for vision and retrieval.',
-    "My projects so far span three very different worlds. Jaldrishti uses Computer Vision and Indian Knowledge Systems to help conserve India's traditional water heritage. DRISHTI is a machine learning ensemble that detects cyber threats across 8.85 million network flows. BACK2U is a multimodal lost & found platform that re-identifies the same physical item from images and text.",
+    "My projects so far span four very different worlds. Jaldrishti uses Computer Vision and Indian Knowledge Systems to help conserve India's traditional water heritage. Hisaab is a digital ledger for small shops that reads supplier bills from a photo and checks them for overcharges. DRISHTI is a machine learning ensemble that detects cyber threats across 8.85 million network flows. BACK2U is a multimodal lost & found platform that re-identifies the same physical item from images and text.",
     "Outside of models, I'm a member of the Developers Team at Appirates (SRM) and I regularly volunteer at technical and career events on campus. I'm currently sharpening my Data Structures & Algorithms and Web Development skills with Apna College.",
   ],
 };
@@ -108,6 +109,25 @@ export const projects: Project[] = [
     award: 'Winner, Viksit Bharat Conclave 2026',
   },
   {
+    id: 'hisaab',
+    title: 'Hisaab',
+    subtitle: 'AI-Powered Digital Ledger & Bill Auditor for Small Shops',
+    duration: '2026 - Present',
+    tags: ['OCR', 'Voice AI', 'FinTech'],
+    bullets: [
+      'Built a scanner that reads supplier bills with self-hosted OCR, at 97.9% line-item accuracy on 60 synthetic bill photos.',
+      'Developed overcharge and price-rise checks that flag what is worth questioning on a bill.',
+      'Added Hindi, Hinglish and English voice entry, and an offline-first ledger that syncs across devices.',
+    ],
+    tech: ['Python', 'FastAPI', 'PaddleOCR', 'ONNX Runtime', 'Whisper', 'OpenCV', 'JavaScript', 'Firebase'],
+    links: {
+      github: 'https://github.com/NotKrish019/Hisaab',
+      live: 'https://hisaab-madedigital.vercel.app/',
+    },
+    accent: '#8a5a12',
+    award: 'Runner-Up, PromptWars x Vantix AI 2026',
+  },
+  {
     id: 'drishti',
     title: 'DRISHTI',
     subtitle: 'AI-Powered Real-Time Network Threat Intelligence Platform',
@@ -138,8 +158,7 @@ export const projects: Project[] = [
     ],
     tech: ['PyTorch', 'DINOv2', 'Grounding DINO', 'SigLIP2', 'FAISS', 'FastAPI'],
     links: {
-      // The resume's BACK2U GitHub label points at the Jaldrishti repo, so it is left empty here.
-      github: '',
+      github: 'https://github.com/NotKrish019/Back2U',
       live: '',
     },
     accent: '#2f7d4f',
@@ -166,16 +185,21 @@ export const skills: { category: string; items: string[] }[] = [
 
 export type Award = {
   title: string;
+  /** Short label drawn on the certificate thumbnail. */
+  rank: string;
   org: string;
   detail: string[];
   date: string;
+  /** Empty = not shown. */
   project: string;
+  /** Empty = no certificate link yet. */
   certificate: string;
 };
 
 export const awards: Award[] = [
   {
     title: 'Winner: Viksit Bharat Conclave 2026',
+    rank: '1st',
     org: 'SRM University Delhi-NCR',
     detail: ['1st Position in Parampara to Prototype – Design Hackathon', 'Team of 4'],
     date: '8 October 2026',
@@ -183,12 +207,31 @@ export const awards: Award[] = [
     certificate: 'https://drive.google.com/file/d/1hkCGxylhQX88lYLXDvEeSD0bqXUzqrpQ/view?usp=sharing',
   },
   {
+    title: 'Runner-Up: PromptWars x Vantix AI 2026',
+    rank: '2nd',
+    org: 'Hack2skill',
+    detail: ['2nd Position', '₹5,000 cash prize'],
+    date: 'December 2026',
+    project: 'Hisaab',
+    certificate: '',
+  },
+  {
     title: 'National-Level Finalist: IBM National Hackathon 2026',
+    rank: 'Top 8',
     org: 'IBM Expert Labs · Coimbatore',
     detail: ['Qualified as one of 8 campus finalists', 'Team of 4'],
     date: '12–13 September 2026',
     project: 'DRISHTI',
     certificate: 'https://drive.google.com/file/d/1C3zKV5yvvCP3IA5qRjfUaBYCUzXb-z80/view?usp=sharing',
+  },
+  {
+    title: 'Top 8 Finalist: SheBuilds Hacktober HackDays 2026',
+    rank: 'Top 8',
+    org: 'SheBuilds · PW IOI, Noida',
+    detail: ['Grand Finale', 'Team of 4'],
+    date: '31 October 2026',
+    project: '',
+    certificate: 'https://www.creadefy.com/verify/CERT-1EF38E3F-96CA-44CC',
   },
 ];
 

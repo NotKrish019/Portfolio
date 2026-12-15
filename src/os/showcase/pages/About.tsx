@@ -25,8 +25,8 @@ export function About({ go }: { go: Navigate }) {
       <h3>Featured Work</h3>
       <div className="text-block">
         <p>
-          My three primary projects are <b>Jaldrishti</b>, <b>DRISHTI</b>, and <b>BACK2U</b>. Jaldrishti won{' '}
-          <b>1st Position at the Viksit Bharat Conclave 2026</b>, and DRISHTI took our team to the{' '}
+          My four primary projects are <b>Jaldrishti</b>, <b>Hisaab</b>, <b>DRISHTI</b>, and <b>BACK2U</b>. Jaldrishti won{' '}
+          <b>1st Position at the Viksit Bharat Conclave 2026</b>, Hisaab won <b>2nd Position at PromptWars x Vantix AI 2026</b>, and DRISHTI took our team to the{' '}
           <b>IBM National Hackathon 2026</b> as one of <b>8 campus finalists</b>. You can read the full write-ups on my{' '}
           {link('software', 'Software Projects')} page and see every recognition on my {link('awards', 'Awards')} page.
         </p>

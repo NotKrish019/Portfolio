@@ -18,15 +18,21 @@ export function Certificates() {
 
       <h2 className="mb-6 mt-12">Hackathon Certificates</h2>
       <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))]">
-        {awards.map((a) => (
+        {awards.filter((a) => a.certificate).map((a) => (
           <article key={a.title} className="bevel-raised !bg-[var(--surface-hover)] p-4">
             <h4 className="!text-[18px]">{a.title}</h4>
             <p className="mt-2 !text-[15px]">
-              {a.org} · {a.date} · Project: <b>{a.project}</b>
+              {a.org} · {a.date}
+              {a.project && (
+                <>
+                  {' '}
+                  · Project: <b>{a.project}</b>
+                </>
+              )}
             </p>
             <p className="mt-3 !text-[15px]">
               <a href={a.certificate} target="_blank" rel="noreferrer">
-                [Certificate] View (Google Drive)
+                [Certificate] View{a.certificate.includes('drive.google.com') ? ' (Google Drive)' : ''}
               </a>
             </p>
           </article>

@@ -10,7 +10,7 @@ npm run build    # outputs dist/ (static, deploy anywhere e.g. Vercel)
 
 ## Editing content
 All text, links, projects, skills, awards etc. live in **`src/data/portfolio.ts`**.
-- Project links: `projects[].links.github / .live` (empty string = hidden). BACK2U has none yet.
+- Project links: `projects[].links.github / .live` (empty string = hidden). BACK2U has no live link yet.
 - Socials: `socials.github / .linkedin`.
 - Résumé: replace `public/resume/Krish_Resume.pdf` (used by every View/Download link via `profile.resume`). Rename the folder/file if you want to bust CDN caches, and update `profile.resume`.
 

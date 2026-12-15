@@ -90,8 +90,45 @@ function Back2u({ accent }: { accent: string }) {
   );
 }
 
+function Hisaab({ accent }: { accent: string }) {
+  // A photographed supplier bill, read row by row and checked into the ledger.
+  const rows = [62, 84, 106, 128];
+  return (
+    <svg viewBox="0 0 400 200" {...frame} role="img" aria-label="Illustration: supplier bill scanned into a ledger with one overcharged line flagged">
+      <rect width="400" height="200" fill="#f6ecd9" />
+      <rect x="20" y="16" width="140" height="168" fill="#fff" stroke="#000" />
+      <rect x="20" y="16" width="140" height="22" fill={accent} />
+      <text x="28" y="31" fontFamily="MSSans, Arial" fontSize="11" fill="#fff">SUPPLIER BILL</text>
+      {rows.map((y, i) => (
+        <g key={y}>
+          {i === 2 && <rect x="24" y={y - 7} width="132" height="18" fill="#f6c9c0" stroke="#a33a2c" strokeWidth="2" />}
+          <rect x="30" y={y} width={[62, 50, 70, 56][i]} height="4" fill="#777" />
+          <rect x="124" y={y} width="26" height="4" fill="#333" />
+        </g>
+      ))}
+      <rect x="30" y="152" width="120" height="1" fill="#000" />
+      <text x="30" y="171" fontFamily="MSSans, Arial" fontSize="11">Total</text>
+      <rect x="112" y="163" width="38" height="6" fill="#000" />
+      <line x1="160" y1="100" x2="178" y2="100" stroke="#000" strokeWidth="2" />
+      <rect x="178" y="80" width="44" height="40" fill="#c0c0c0" stroke="#000" />
+      <text x="188" y="104" fontFamily="MSSans, Arial" fontSize="11">OCR</text>
+      <line x1="222" y1="100" x2="240" y2="100" stroke="#000" strokeWidth="2" />
+      <rect x="240" y="16" width="144" height="168" fill="#fff" stroke={accent} strokeWidth="3" />
+      <text x="250" y="35" fontFamily="MSSans, Arial" fontSize="11">Khata</text>
+      <rect x="250" y="42" width="124" height="1" fill="#000" />
+      {['qty × rate ✓', 'total ✓', 'rate went up !'].map((t, i) => (
+        <text key={t} x="250" y={64 + i * 22} fontFamily="MSSans, Arial" fontSize="11" fill={i === 2 ? '#a33a2c' : '#2f6b3c'}>
+          {t}
+        </text>
+      ))}
+      <rect x="242" y="150" width="140" height="32" fill={accent} />
+      <text x="250" y="170" fontFamily="MSSans, Arial" fontSize="11" fill="#fff">worth checking</text>
+    </svg>
+  );
+}
+
 export function ProjectArt({ id, accent }: { id: string; accent: string }) {
-  const art = id === 'jaldrishti' ? <Jaldrishti accent={accent} /> : id === 'drishti' ? <Drishti accent={accent} /> : <Back2u accent={accent} />;
+  const art = id === 'jaldrishti' ? <Jaldrishti accent={accent} /> : id === 'hisaab' ? <Hisaab accent={accent} /> : id === 'drishti' ? <Drishti accent={accent} /> : <Back2u accent={accent} />;
   return (
     <figure className="m-0 mb-8 mt-6 max-w-[640px]">
       <div className="aspect-[2/1] w-full border-2 border-black p-1">{art}</div>

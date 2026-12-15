@@ -9,8 +9,8 @@ export function Software() {
     <>
       <PageHeader title="Software" sub="Projects" />
       <p>
-        Below are my three primary projects: AI systems spanning Computer Vision for heritage conservation, machine learning for network
-        threat intelligence, and multimodal retrieval for a lost &amp; found platform.
+        Below are my four primary projects: AI systems spanning Computer Vision for heritage conservation, bill reading and auditing for small
+        shops, machine learning for network threat intelligence, and multimodal retrieval for a lost &amp; found platform.
       </p>
       <ResumeCallout />
 

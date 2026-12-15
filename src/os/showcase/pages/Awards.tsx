@@ -31,23 +31,40 @@ export function Awards() {
 
       <h2 className="mb-6 mt-12">Hackathons &amp; Competitions</h2>
       <div className="grid gap-8 [grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))]">
-        {awards.map((a, i) => (
+        {awards.map((a) => (
           <article key={a.title}>
-            <a href={a.certificate} target="_blank" rel="noreferrer" className="group block border-2 border-black p-1" aria-label={`View certificate: ${a.title}`}>
-              <div className="aspect-[11/7] transition-transform duration-150 group-hover:scale-[1.02]">
-                <CertThumb rank={i === 0 ? '1st' : 'Top 8'} />
+            {a.certificate ? (
+              <a href={a.certificate} target="_blank" rel="noreferrer" className="group block border-2 border-black p-1" aria-label={`View certificate: ${a.title}`}>
+                <div className="aspect-[11/7] transition-transform duration-150 group-hover:scale-[1.02]">
+                  <CertThumb rank={a.rank} />
+                </div>
+              </a>
+            ) : (
+              <div className="border-2 border-black p-1">
+                <div className="aspect-[11/7]">
+                  <CertThumb rank={a.rank} />
+                </div>
               </div>
-            </a>
+            )}
             <h3 className="mt-3">{a.title}</h3>
             <h4 className="mt-1">{a.org}</h4>
             <p className="mt-2 !text-[16px] !leading-[1.6]">
-              {a.detail.join(' · ')} · Project: <b>{a.project}</b> · {a.date}
+              {a.detail.join(' · ')}
+              {a.project && (
+                <>
+                  {' '}
+                  · Project: <b>{a.project}</b>
+                </>
+              )}{' '}
+              · {a.date}
             </p>
-            <p className="mt-1 !text-[16px]">
-              <a href={a.certificate} target="_blank" rel="noreferrer">
-                [Certificate] View (Google Drive)
-              </a>
-            </p>
+            {a.certificate && (
+              <p className="mt-1 !text-[16px]">
+                <a href={a.certificate} target="_blank" rel="noreferrer">
+                  [Certificate] View{a.certificate.includes('drive.google.com') ? ' (Google Drive)' : ''}
+                </a>
+              </p>
+            )}
           </article>
         ))}
       </div>
